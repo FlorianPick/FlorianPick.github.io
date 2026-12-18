@@ -1,0 +1,23 @@
+{
+  "name": "Homepage (Jekyll)",
+  "image": "mcr.microsoft.com/devcontainers/jekyll:2-bookworm",
+  "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [4000],
+  "portsAttributes": {
+    "4000": { "label": "Jekyll", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "yzhang.markdown-all-in-one",
+        "DavidAnson.vscode-markdownlint",
+        "EditorConfig.EditorConfig",
+        "esbenp.prettier-vscode",
+        "redhat.vscode-yaml",
+        "killalau.vscode-liquid-snippets",
+        "mhutchie.git-graph"
+      ]
+    }
+  }
+}
