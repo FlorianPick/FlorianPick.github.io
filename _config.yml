@@ -16,11 +16,10 @@ timezone: Europe/Berlin
 
 title: Florian Pick
 
-tagline: IT-Administration · Hotel-IT · Daten & Prozessanalyse
+tagline: IT-Administration · DevOps · Daten & Prozessanalyse
 
 description: >- # used by seo meta and the atom feed
-  Persönliche Homepage von Florian Pick: Über mich, Projekte und Notizen
-  aus IT-Administration, Hotel-IT und Datenanalyse.
+  Persönliche Homepage von Florian Pick: Artikel rund um IT.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
