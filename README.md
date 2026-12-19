@@ -17,7 +17,7 @@ Voraussetzungen auf dem Mac: VS Code mit der Erweiterung **Dev Containers**
 
 | Was               | Wo                                   |
 | ----------------- | ------------------------------------ |
-| Lebenslauf        | `_tabs/lebenslauf.md`                |
+| Über mich         | `_tabs/ueber-mich.md`                |
 | Blogbeiträge      | `_posts/JJJJ-MM-TT-titel.md`         |
 | Seitentitel, URL… | `_config.yml`                        |
 | Profilbild        | `assets/img/avatar.png`              |
