@@ -16,6 +16,7 @@ tabs:
   archives: Archiv
   about: Über
   ueber-mich: Über mich
+  "über mich": Über mich
 
 # the text displayed in the search bar & search results
 search:
