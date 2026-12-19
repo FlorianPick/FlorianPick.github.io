@@ -1,0 +1,65 @@
+/*
+ * Anpassungen an Blowfish im Stil von spotlight.tailwindui.com.
+ * Wird von Blowfish automatisch nach dem Theme-CSS geladen.
+ * Farben kommen aus assets/css/schemes/florian.css.
+ */
+
+/* Schrift: Systemschrift, 16px Grundgröße mit großzügiger Zeilenhöhe */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  font-size: 1rem;
+  line-height: 1.75rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dunkelmodus: tieferer Hintergrund (Zink 900 statt 800) wie bei Spotlight */
+html.dark body {
+  background-color: rgb(var(--color-neutral-900));
+}
+
+/* Überschriften: fett und eng gesetzt */
+h1,
+.prose h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+h2,
+h3,
+.prose h2,
+.prose h3 {
+  letter-spacing: -0.0125em;
+}
+
+/* Fließtext in Artikeln: gedämpftes Zink statt fast Schwarz */
+.prose {
+  --tw-prose-body: rgb(var(--color-neutral-600));
+}
+html.dark .prose {
+  --tw-prose-body: rgb(var(--color-neutral-400));
+}
+
+/* Links: Teal, ohne dicke Unterstreichung */
+.prose a {
+  color: rgb(var(--color-primary-600));
+  text-decoration: none;
+  font-weight: 500;
+}
+.prose a:hover {
+  color: rgb(var(--color-primary-500));
+}
+html.dark .prose a {
+  color: rgb(var(--color-primary-400));
+}
+
+/* Schwebende Menüleiste als Pille mit feinem Rand */
+header .rounded-2xl {
+  border-radius: 9999px;
+}
+
+/* Karten (Beitragsliste, Kacheln): große Rundung, feiner halbtransparenter Rand */
+.rounded-lg,
+.rounded-xl {
+  border-radius: 1rem;
+}

@@ -1,12 +1,12 @@
 # Blowfish-Einstellungen › https://blowfish.page/docs/configuration/
-colorScheme = "blowfish"
+colorScheme = "florian"         # eigenes Schema: assets/css/schemes/florian.css
 defaultAppearance = "dark"      # wie bisher theme_mode: dark
 autoSwitchAppearance = false
 enableSearch = true
 enableCodeCopy = true
 
 [header]
-  layout = "basic"
+  layout = "floating"            # schwebende Menüleiste wie bei Spotlight
 
 [footer]
   showMenu = true
@@ -33,7 +33,7 @@ enableCodeCopy = true
   showPagination = true
   showHeadingAnchors = true
   # Teilen-Buttons wie bisher bei Chirpy
-  sharingLinks = ["x-twitter", "facebook", "telegram"]
+  sharingLinks = ["twitter", "facebook", "telegram"]
 
 [list]
   groupByYear = true             # Beitragsliste nach Jahr = bisheriges Archiv
