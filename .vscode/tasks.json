@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run Jekyll Server",
+      "label": "Run Hugo Server",
       "type": "shell",
       "command": "bash tools/run.sh",
       "group": {
@@ -10,17 +10,17 @@
         "isDefault": true
       },
       "problemMatcher": [],
-      "detail": "Runs the Jekyll server with live reload."
+      "detail": "Startet den Hugo-Server mit Live-Reload auf Port 1313."
     },
     {
-      "label": "Build Jekyll Site",
+      "label": "Build Hugo Site",
       "type": "shell",
       "command": "bash tools/test.sh",
       "group": {
         "kind": "build"
       },
       "problemMatcher": [],
-      "detail": "Build the Jekyll site for production."
+      "detail": "Baut die Seite für die Produktion nach public/."
     }
   ]
 }

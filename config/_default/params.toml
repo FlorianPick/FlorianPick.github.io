@@ -1,0 +1,45 @@
+# Blowfish-Einstellungen › https://blowfish.page/docs/configuration/
+colorScheme = "blowfish"
+defaultAppearance = "dark"      # wie bisher theme_mode: dark
+autoSwitchAppearance = false
+enableSearch = true
+enableCodeCopy = true
+
+[header]
+  layout = "basic"
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = true
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "profile"
+  showRecent = true
+  showRecentItems = 5
+  showMoreLink = true
+  showMoreLinkDest = "/posts/"
+
+[article]
+  showDate = true
+  showDateUpdated = true
+  showAuthor = true
+  showReadingTime = true
+  showWordCount = false
+  showTableOfContents = true     # wie bisher toc: true
+  showTaxonomies = true
+  showPagination = true
+  showHeadingAnchors = true
+  # Teilen-Buttons wie bisher bei Chirpy
+  sharingLinks = ["x-twitter", "facebook", "telegram"]
+
+[list]
+  groupByYear = true             # Beitragsliste nach Jahr = bisheriges Archiv
+
+[taxonomy]
+  showTermCount = true
+
+[term]
+  showTableOfContents = false
