@@ -106,4 +106,4 @@ Nach der Umschulung zum Fachinformatiker für Daten- und Prozessanalyse starte i
 
 ## Kontakt
 
-E-Mail: [bit-kebab.4l@icloud.com](mailto:bit-kebab.4l@icloud.com)
+E-Mail: [secure@florian-pick.de](mailto:secure@florian-pick.de)
