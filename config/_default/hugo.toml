@@ -1,0 +1,33 @@
+# Hugo-Grundeinstellungen. Theme-Optionen stehen in params.toml.
+baseURL = "https://florian-pick.de/"
+theme = "blowfish"
+defaultContentLanguage = "de"
+timeZone = "Europe/Berlin"
+
+enableRobotsTXT = true
+# Datum „zuletzt geändert“ aus der Git-Historie (ersetzt _plugins/posts-lastmod-hook.rb)
+enableGitInfo = true
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+# Gleiche URLs wie bisher unter Jekyll
+[permalinks]
+  posts = "/posts/:contentbasename/"   # Dateiname = URL, wie bei Jekyll
+
+# RSS-Feed weiterhin unter /feed.xml (Hugo-Standard wäre /index.xml)
+[outputFormats.RSS]
+  mediatype = "application/rss"
+  baseName = "feed"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[sitemap]
+  changefreq = "weekly"
+  filename = "sitemap.xml"
+  priority = 0.5

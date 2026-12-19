@@ -1,3 +1,5 @@
 #!/usr/bin/env bash
 set -e
-bundle install
+# Theme (Blowfish) liegt als Git-Submodul in themes/blowfish
+git submodule update --init --recursive
+hugo version

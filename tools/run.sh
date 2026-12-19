@@ -1,54 +1,30 @@
 #!/usr/bin/env bash
 #
-# Run jekyll serve and then launch the site
+# Startet den Hugo-Entwicklungsserver mit Live-Reload.
+#
+# Optionen:
+#   -H, --host HOST     Adresse, an die der Server bindet (Standard: 0.0.0.0)
+#   -D, --drafts        Entwürfe (draft: true) mit anzeigen
+#   -h, --help          Hilfe anzeigen
 
-prod=false
-command="bundle exec jekyll s -l"
+set -eu
+
 host="0.0.0.0"
-
-help() {
-  echo "Usage:"
-  echo
-  echo "   bash /path/to/run [options]"
-  echo
-  echo "Options:"
-  echo "     -H, --host [HOST]    Host to bind to."
-  echo "     -p, --production     Run Jekyll in 'production' mode."
-  echo "     -h, --help           Print this help information."
-}
+args=()
 
 while (($#)); do
-  opt="$1"
-  case $opt in
-  -H | --host)
-    host="$2"
-    shift 2
-    ;;
-  -p | --production)
-    prod=true
-    shift
-    ;;
-  -h | --help)
-    help
-    exit 0
-    ;;
-  *)
-    echo -e "> Unknown option: '$opt'\n"
-    help
-    exit 1
-    ;;
+  case "$1" in
+  -H | --host) host="$2"; shift 2 ;;
+  -D | --drafts) args+=("--buildDrafts"); shift ;;
+  -h | --help) sed -n '3,9p' "$0"; exit 0 ;;
+  *) echo "Unbekannte Option: $1"; exit 1 ;;
   esac
 done
 
-command="$command -H $host"
-
-if $prod; then
-  command="JEKYLL_ENV=production $command"
+# Im Container kommen Dateiänderungen vom Mac nicht immer per inotify an: abfragen
+if [ -f /.dockerenv ] || grep -qs docker /proc/1/cgroup; then
+  args+=("--poll" "700ms")
 fi
 
-if [ -e /proc/1/cgroup ] && grep -q docker /proc/1/cgroup; then
-  command="$command --force_polling"
-fi
-
-echo -e "\n> $command\n"
-eval "$command"
+set -x
+hugo server --bind "$host" --baseURL "http://localhost:1313/" ${args[@]+"${args[@]}"}

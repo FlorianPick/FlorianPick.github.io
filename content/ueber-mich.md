@@ -1,7 +1,10 @@
 ---
 title: Über mich
-icon: fas fa-id-card
-order: 1
+slug: ueber-mich
+showDate: false
+showReadingTime: false
+showAuthor: false
+showTableOfContents: false
 ---
 
 **IT-Administrator und Projektleiter mit über zehn Jahren Erfahrung in der Hotel-IT.**

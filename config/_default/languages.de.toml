@@ -1,0 +1,20 @@
+locale = "de"
+label = "Deutsch"
+weight = 1
+title = "Florian Pick"
+
+[params]
+  displayName = "Deutsch"
+  isoCode = "de"
+  rtl = false
+  dateFormat = "2. January 2006"
+  description = "Persönliche Homepage von Florian Pick: Artikel rund um IT."
+
+[params.author]
+  name = "Florian Pick"
+  image = "img/avatar.png"
+  headline = "IT-Administrator mit Wurzeln in der Hotellerie"
+  links = [
+    { github = "https://github.com/FlorianPick" },
+    { email = "mailto:secure@florian-pick.de" },
+  ]
