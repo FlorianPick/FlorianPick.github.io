@@ -7,7 +7,7 @@ tags: [homepage]
 
 Hallo und willkommen! Ich bin Florian Pick, IT-Administrator mit Wurzeln in der Hotellerie.
 
-Hier findest du meinen [Lebenslauf](/lebenslauf/) und künftig Beiträge zu Themen, die mich beschäftigen:
+Unter [Über mich](/ueber-mich/) findest du meinen Werdegang, und künftig gibt es hier Beiträge zu Themen, die mich beschäftigen:
 Systemadministration, Hotel-IT, Automatisierung mit Ansible und Datenanalyse.
 
 Die Seite selbst ist übrigens mit [Jekyll](https://jekyllrb.com/) und dem Theme

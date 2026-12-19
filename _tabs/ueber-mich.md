@@ -1,5 +1,5 @@
 ---
-title: Lebenslauf
+title: Über mich
 icon: fas fa-id-card
 order: 1
 ---
