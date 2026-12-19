@@ -18,3 +18,6 @@ package-lock.json
 *~
 .DS_Store
 Thumbs.db
+
+# Ausgabe von designlang (Skill extract-design)
+design-extract-output/

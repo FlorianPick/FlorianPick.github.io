@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "blowfish": {
+      "commit": "40f1317fd5b21ea967f2e0889b35751a5559be0e",
+      "computedHash": "e1a2ca86341987d3f173b2e31efaca99ea8534687a2f25460bf4816ed4df8cff",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/blowfish/SKILL.md",
+      "source": "nunocoracao/blowfish",
+      "sourceType": "github"
+    },
+    "extract-design": {
+      "commit": "a6e441460743aa0db478f01363b2c6876bbd761e",
+      "computedHash": "82ed8d8f3b29c2bf2d89103dffc58044269b7fbfc73acf25ba8e888c58177249",
+      "installMode": "copy",
+      "skillPath": "skills/extract-design/SKILL.md",
+      "source": "Manavarya09/design-extract",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
