@@ -6,7 +6,7 @@ order: 1
 
 **IT-Administrator und Projektleiter mit über zehn Jahren Erfahrung in der Hotel-IT.**
 Mein Weg führte von der Hotellerie über die Hotelsoftware zur Systemadministration.
-Aktuell schließe ich die Umschulung zum Fachinformatiker für Daten- und Prozessanalyse ab.
+Nach der Umschulung zum Fachinformatiker für Daten- und Prozessanalyse starte ich ab Januar 2027 als Techniker für Glasfaser-, Netzwerk- und Datacenter-Infrastruktur bei der IBS CommNet.
 
 ## Kernkompetenzen
 
@@ -17,6 +17,9 @@ Aktuell schließe ich die Umschulung zum Fachinformatiker für Daten- und Prozes
 - **IDS:** Internet Distribution Systems
 
 ## Berufserfahrung
+
+### Techniker Glasfaser-, Netzwerk- & Datacenter-Infrastruktur
+**IBS CommNet Service GmbH & Co. KG**, Neunkirchen-Seelscheid · ab 15.01.2027
 
 ### Umschulung zum Fachinformatiker Daten- und Prozessanalyse
 **BBQ Köln** · Jan. 2024 – Feb. 2026
@@ -103,4 +106,4 @@ Aktuell schließe ich die Umschulung zum Fachinformatiker für Daten- und Prozes
 
 ## Kontakt
 
-E-Mail: [mail@florian-pick.de](mailto:mail@florian-pick.de)
+E-Mail: [bit-kebab.4l@icloud.com](mailto:bit-kebab.4l@icloud.com)
