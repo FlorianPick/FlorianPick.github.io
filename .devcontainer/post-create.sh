@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -e
-# Theme (Blowfish) liegt als Git-Submodul in themes/blowfish
+# Theme (TailBliss) liegt als Git-Submodul in themes/tailbliss
 git submodule update --init --recursive
+# Node-Pakete für den CSS-Build (Vite, Tailwind CSS)
+npm ci
 hugo version
+node --version

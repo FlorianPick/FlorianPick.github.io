@@ -1,0 +1,20 @@
+{
+  "name": "florian-pick.de",
+  "private": true,
+  "description": "Persönliche Homepage mit Hugo und dem Theme TailBliss",
+  "type": "module",
+  "scripts": {
+    "build:css": "vite build --mode production",
+    "build:css:dev": "vite build --mode development",
+    "watch:css": "vite build --mode development --watch",
+    "build": "npm run build:css && hugo build --gc --minify --cleanDestinationDir"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "markdown-it": "^15.1.1"
+  }
+}

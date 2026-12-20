@@ -1,10 +1,9 @@
 ---
-title: Über mich
-slug: ueber-mich
-showDate: false
-showReadingTime: false
-showAuthor: false
-showTableOfContents: false
+title: About me
+slug: about-me
+description: Werdegang von Florian Pick – von der Hotellerie über die Hotelsoftware zur IT-Administration.
+# alte Adresse weiterleiten
+aliases: [/ueber-mich/]
 ---
 
 **IT-Administrator und Projektleiter mit über zehn Jahren Erfahrung in der Hotel-IT.**

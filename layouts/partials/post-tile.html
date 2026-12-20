@@ -1,0 +1,25 @@
+{{/* Kachel für einen Artikel (überschreibt das Theme): deutsche Texte, Autor aus der Site-Konfiguration */}}
+<article class="flex overflow-hidden flex-col bg-white rounded-2xl ring-1 shadow-lg transition ring-gray-200 dark:bg-gray-900 dark:ring-gray-800 hover:-translate-y-1 hover:shadow-xl">
+  <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{ with .Params.featured_image }}{{ with resources.Get . }}
+    {{ $img := .Resize "600x webp q85" }}
+    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" alt="" class="w-full" />
+    {{ end }}{{ end }}
+  </a>
+  <div class="flex flex-col flex-1 p-6">
+    {{ with .GetTerms "categories" }}
+    <p class="text-sm font-semibold tracking-wide uppercase text-primary-600 dark:text-primary-400">
+      {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}" class="hover:underline">{{ $c.LinkTitle }}</a>{{ end }}
+    </p>
+    {{ end }}
+    <h3 class="mt-2 text-xl font-black leading-snug text-gray-900 dark:text-gray-100">
+      <a href="{{ .RelPermalink }}" class="hover:text-primary-600 dark:hover:text-primary-400">{{ .Title }}</a>
+    </h3>
+    <p class="flex-1 mt-3 text-base text-gray-600 dark:text-gray-400">{{ .Summary | plainify | truncate 180 }}</p>
+    <div class="flex gap-2 items-center mt-6 text-sm text-gray-500 dark:text-gray-400">
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format ":date_long" }}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>{{ .ReadingTime }} Min. Lesezeit</span>
+    </div>
+  </div>
+</article>

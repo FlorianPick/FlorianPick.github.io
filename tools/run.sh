@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Startet den Hugo-Entwicklungsserver mit Live-Reload.
+# Baut das CSS (Vite + Tailwind) und startet den Hugo-Entwicklungsserver mit Live-Reload.
 #
 # Optionen:
 #   -H, --host HOST     Adresse, an die der Server bindet (Standard: 0.0.0.0)
@@ -25,6 +25,12 @@ done
 if [ -f /.dockerenv ] || grep -qs docker /proc/1/cgroup; then
   args+=("--poll" "700ms")
 fi
+
+# CSS einmal bauen und danach bei Änderungen (neue Tailwind-Klassen) im Hintergrund neu bauen
+npm run --silent build:css:dev
+npm run --silent watch:css >/dev/null &
+css_pid=$!
+trap 'kill "$css_pid" 2>/dev/null' EXIT
 
 set -x
 hugo server --bind "$host" --baseURL "http://localhost:1313/" ${args[@]+"${args[@]}"}

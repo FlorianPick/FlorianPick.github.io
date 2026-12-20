@@ -2,10 +2,14 @@
   "name": "Homepage (Hugo)",
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
-    // Version passend zu Blowfish (themes/blowfish/config.toml: min/max) festgelegt
+    // Hugo-Version wie im Workflow (.github/workflows/pages-deploy.yml); TailBliss braucht mind. 0.163
     "ghcr.io/devcontainers/features/hugo:1": {
       "version": "0.172.3",
       "extended": true
+    },
+    // Node für den CSS-Build (Vite + Tailwind CSS 4)
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
     }
   },
   "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",

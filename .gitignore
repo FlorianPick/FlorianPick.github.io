@@ -3,9 +3,11 @@
 /resources/_gen/
 .hugo_build.lock
 
-# NPM dependencies
+# NPM dependencies (package-lock.json wird eingecheckt, für npm ci im Workflow)
 node_modules
-package-lock.json
+
+# von Vite gebautes CSS (npm run build:css)
+/static/css/
 
 # IDE configurations
 .idea
