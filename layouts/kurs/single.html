@@ -1,10 +1,12 @@
-{{- /* Kursseiten: schmaler Kopf und wenig Rand, damit das Kapitel auf dem Handy möglichst viel Platz hat. */ -}}
+{{- /* Kursseiten: ruhiger, schmaler Kopf (Entwurf, Abschnitt 8) und wenig Rand,
+       damit das Kapitel auf dem Handy möglichst viel Platz hat. */ -}}
 {{ define "main" }}
 <article>
-  <header class="bg-primary-600">
-    <h1 class="px-4 py-5 text-2xl font-black text-center text-white md:text-4xl md:py-8">{{ .Title }}</h1>
+  <header class="px-4 pt-4 mx-auto max-w-5xl md:px-6">
+    <p class="text-sm font-semibold tracking-wide text-primary-600 uppercase">Kurs IT-Grundlagen</p>
+    <h1 class="text-xl font-bold text-neutral-800 md:text-3xl dark:text-white">{{ .Title }}</h1>
   </header>
-  <div class="px-2 pt-4 pb-12 mx-auto max-w-5xl md:px-6 dark:text-white">
+  <div class="px-1 pt-2 pb-12 mx-auto max-w-5xl md:px-6 dark:text-white">
     {{ .Content }}
   </div>
 </article>
