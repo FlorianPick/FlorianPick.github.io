@@ -26,6 +26,12 @@ if [ -f /.dockerenv ] || grep -qs docker /proc/1/cgroup; then
   args+=("--poll" "700ms")
 fi
 
+# Läuft schon ein Server (z. B. automatisch nach dem Containerstart)? Dann nicht doppelt starten.
+if pgrep -f "hugo server" >/dev/null; then
+  echo "Hugo-Server läuft bereits: http://localhost:1313/ (Log: tail -f /tmp/hugo-server.log)"
+  exit 0
+fi
+
 # CSS einmal bauen und danach bei Änderungen (neue Tailwind-Klassen) im Hintergrund neu bauen
 npm run --silent build:css:dev
 npm run --silent watch:css >/dev/null &

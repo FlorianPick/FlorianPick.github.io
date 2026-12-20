@@ -12,8 +12,14 @@
       "version": "lts"
     }
   },
+  // node_modules im Container in einem eigenen Volume: Linux-Pakete getrennt von denen auf dem Mac
+  "mounts": [
+    "source=florian-pick-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+  ],
   "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
+  // Nach jedem Start des Containers den Hugo-Server im Hintergrund starten (Log: /tmp/hugo-server.log)
+  "postStartCommand": "bash tools/start-server.sh",
   "forwardPorts": [1313],
   "portsAttributes": {
     "1313": { "label": "Hugo", "onAutoForward": "openBrowser" }

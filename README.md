@@ -32,10 +32,16 @@ Voraussetzungen auf dem Mac: VS Code mit der Erweiterung **Dev Containers**
 (`ms-vscode-remote.remote-containers`) und eine laufende Docker-Engine (hier: `colima start`).
 
 1. Ordner in VS Code öffnen und **Reopen in Container** wählen.
-2. Im Container `Cmd+Shift+B` drücken (Task „Run Hugo Server“)
-   oder im Terminal `bash tools/run.sh` ausführen (`-D` zeigt auch Entwürfe).
-   Das Skript baut zuerst das CSS und hält es im Hintergrund aktuell.
+2. Nach dem Start des Containers startet der Hugo-Server automatisch im Hintergrund
+   (`postStartCommand` → `tools/start-server.sh`, Log: `tail -f /tmp/hugo-server.log`).
+   Er baut zuerst das CSS und hält es bei Änderungen aktuell.
 3. Die Seite läuft unter <http://localhost:1313> und lädt bei Änderungen automatisch neu.
+
+Von Hand (z. B. mit Entwürfen): Server beenden mit `pkill -f "hugo server"`, dann
+`bash tools/run.sh -D` oder `Cmd+Shift+B` (Task „Run Hugo Server“).
+
+`node_modules` liegt im Container in einem eigenen Docker-Volume (`florian-pick-node-modules`),
+damit sich Linux- und macOS-Pakete nicht in die Quere kommen.
 
 ## Inhalte
 
