@@ -1,0 +1,8 @@
+/* Kursseiten: größere Schrift, Player über die volle Breite */
+.kurs { font-size: 1.2rem; line-height: 1.6; max-width: 60rem; margin: 0 auto; }
+.kurs h5p-player { display: block; width: 100%; margin: 0.5rem 0 1.5rem; }
+.kurs-hinweis {
+  border: 2px solid #4f46e5; border-radius: 0.75rem; padding: 1rem 1.25rem;
+  background: #eef2ff; color: #1e1b4b; font-size: 1.2rem;
+}
+.kurs-hinweis[hidden] { display: none; }
