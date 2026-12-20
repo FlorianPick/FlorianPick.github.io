@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- /* Startseite des Kurses: Teile und Kapitel aus dem Front Matter (teile), fertige Kapitel verlinkt.
+       Immer dunkel wie die Kapitelseiten (Florian, 2026-12-20). */}}
+<script>document.documentElement.classList.add('dark');</script>
+<article class="px-4 pt-6 pb-16 mx-auto max-w-3xl md:px-6">
+  <header>
+    <p class="text-sm font-semibold tracking-wide text-teal-600 uppercase dark:text-teal-400">E-Learning</p>
+    <h1 class="mt-1 text-3xl font-black text-neutral-800 md:text-5xl dark:text-white">{{ .Title }}</h1>
+    {{ with .Description }}<p class="mt-4 text-lg text-neutral-600 dark:text-gray-300">{{ . }}</p>{{ end }}
+  </header>
+  {{ with .Content }}<div class="mt-4 text-neutral-600 dark:text-gray-400">{{ . }}</div>{{ end }}
+  {{ range .Params.teile }}
+  <section class="mt-10">
+    <h2 class="text-xl font-bold text-neutral-800 dark:text-white">{{ .titel }}</h2>
+    <ul class="mt-4 space-y-3">
+      {{ range .kapitel }}
+      {{ $seite := site.GetPage (printf "/kurs/%s" .seite) }}
+      <li>
+        {{ if $seite }}
+        <a href="{{ $seite.RelPermalink }}" class="flex gap-4 items-center p-4 rounded-2xl ring-1 transition bg-gray-50 ring-gray-200 hover:ring-indigo-500 dark:bg-gray-900 dark:ring-gray-800 dark:hover:ring-indigo-500">
+          <span class="flex justify-center items-center w-12 h-12 text-xl font-black text-white bg-indigo-600 rounded-xl shrink-0">{{ .nr }}</span>
+          <span class="flex-1">
+            <span class="block text-lg font-bold text-neutral-800 dark:text-white">{{ .titel }}</span>
+            {{ with $seite.Description }}<span class="block mt-1 text-neutral-600 dark:text-gray-400">{{ . }}</span>{{ end }}
+          </span>
+          <span class="hidden px-4 py-2 font-semibold text-white bg-indigo-600 rounded-xl sm:inline-block shrink-0">Starten</span>
+        </a>
+        {{ else }}
+        <div class="flex gap-4 items-center p-4 rounded-2xl ring-1 ring-gray-200 dark:ring-gray-800">
+          <span class="flex justify-center items-center w-12 h-12 text-xl font-black text-gray-500 bg-gray-200 rounded-xl dark:bg-gray-800 shrink-0">{{ .nr }}</span>
+          <span class="flex-1 text-lg font-semibold text-gray-500">{{ .titel }}</span>
+          <span class="text-sm text-gray-500 shrink-0">kommt bald</span>
+        </div>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</article>
+{{ end }}

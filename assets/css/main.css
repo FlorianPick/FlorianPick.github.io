@@ -7,3 +7,4 @@
 /* Klassen auch aus Inhalten und Theme-Templates erzeugen */
 @source "../../content";
 @source "../../themes/tailbliss/layouts";
+@source "../../layouts";

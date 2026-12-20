@@ -1,28 +1,33 @@
-# Hauptmenü oben auf der Seite
+# Hauptmenü oben auf der Seite (Reihenfolge: Florian, 2026-12-20)
 [[main]]
-  name = "Blog"
-  pageRef = "posts"
+  name = "About me"
+  pageRef = "about-me"
   weight = 10
 
 [[main]]
-  name = "Kategorien"
-  pageRef = "categories"
+  name = "Blog"
+  pageRef = "/"
   weight = 20
+
+[[main]]
+  name = "Themen"
+  pageRef = "categories"
+  weight = 30
 
 [[main]]
   name = "Tags"
   pageRef = "tags"
-  weight = 30
+  weight = 40
 
 [[main]]
-  name = "About me"
-  pageRef = "about-me"
-  weight = 40
+  name = "E-Learning"
+  pageRef = "kurs"
+  weight = 50
 
 # Links im Footer
 [[footer]]
   name = "Blog"
-  pageRef = "posts"
+  pageRef = "/"
   weight = 10
 
 [[footer]]
