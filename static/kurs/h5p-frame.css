@@ -1,0 +1,7 @@
+/* Im H5P-Rahmen (custom-css): Schrift mindestens 18 px, Knöpfe mindestens 44 × 44 px */
+html, body, .h5p-content { font-size: 18px; }
+.h5p-question-content, .h5p-advanced-text, .h5p-answer { font-size: 1rem; }
+button, .h5p-joubelui-button, .h5p-question-buttons button,
+.h5p-interactive-book-navigation button, .h5p-answer {
+  min-height: 44px; min-width: 44px;
+}
