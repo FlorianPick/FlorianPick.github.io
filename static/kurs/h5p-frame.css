@@ -37,3 +37,51 @@ button, .h5p-joubelui-button, .h5p-question-buttons button,
   .h5p-column-content.h5p-advanced-text { padding-left: 8px !important; padding-right: 8px !important; }
   .h5p-interactive-book-content { margin-left: 4px !important; margin-right: 4px !important; }
 }
+
+/* ---- Ruhigeres Seitenlayout (Entwurf, Abschnitt 8): kein Kasten im Kasten, große Überschrift ---- */
+.h5p-interactive-book-content { margin-left: 4px !important; margin-right: 4px !important; }
+.h5p-column-box-container {
+  border: none !important; box-shadow: none !important; background: transparent !important;
+  margin: 0 !important; padding: 0 !important;
+}
+.h5p-column-content.h5p-advanced-text { padding: 6px 12px !important; }
+.h5p-advanced-text h2 {
+  font-family: Inter, sans-serif; font-size: 1.75rem; line-height: 1.2; font-weight: 800;
+  color: #1e293b; margin: 0.4rem 0 0.2rem;
+}
+.h5p-advanced-text .marke {
+  display: inline-block; background: #fef3c7; color: #92400e; font-weight: 700; font-size: 0.85rem;
+  padding: 0.2rem 0.75rem; border-radius: 999px; margin: 0.75rem 0 0;
+}
+
+/* Leiste oben und unten: Seitentitel steht groß auf der Seite, in der Leiste nur „7 / 10“.
+   Zurück/Weiter mit Beschriftung, Weiter in Indigo, Zurück hell. */
+.h5p-interactive-book-status-chapter { display: none !important; }
+.h5p-theme-nav-button .h5p-theme-label {
+  display: inline !important; font-family: Inter, sans-serif; font-weight: 700;
+  position: static !important; width: auto !important; height: auto !important;
+  clip: auto !important; clip-path: none !important; overflow: visible !important; white-space: nowrap;
+}
+.h5p-theme-nav-button.h5p-theme-button {
+  width: auto !important; min-width: 6.5rem !important; padding: 0 0.9rem !important; gap: 0.3rem;
+  border-radius: 12px !important;
+}
+.h5p-theme-nav-button.h5p-theme-next:not([disabled]) { background: #4f46e5 !important; color: #fff !important; }
+.h5p-theme-nav-button.h5p-theme-previous:not([disabled]) { background: #e2e8f0 !important; color: #1e293b !important; }
+/* Abstände: Blöcke enger, Absätze ohne Leerraum am Blockrand, Vorleseknopf ohne weißen Streifen */
+.h5p-column-content { margin-top: 0 !important; margin-bottom: 10px !important; }
+.h5p-advanced-text > :first-child { margin-top: 0 !important; }
+.h5p-advanced-text > :last-child { margin-bottom: 0 !important; }
+.h5p-audio-wrapper, .h5p-audio-inner { background: transparent !important; }
+.h5p-audio-wrapper { padding-left: 6px; }
+/* Sehr schmal (großer Zoom): Zurück/Weiter nur als Pfeil, damit beide in die Leiste passen */
+@media (max-width: 360px) {
+  .h5p-theme-nav-button .h5p-theme-label {
+    position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important;
+    clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important;
+  }
+  .h5p-theme-nav-button.h5p-theme-button { min-width: 44px !important; padding: 0 0.6rem !important; }
+}
+@media (max-width: 260px) {
+  .h5p-interactive-book-status-fullscreen { display: none !important; }
+}
