@@ -1,0 +1,11 @@
+{{- /* Kursseiten: schmaler Kopf und wenig Rand, damit das Kapitel auf dem Handy möglichst viel Platz hat. */ -}}
+{{ define "main" }}
+<article>
+  <header class="bg-primary-600">
+    <h1 class="px-4 py-5 text-2xl font-black text-center text-white md:text-4xl md:py-8">{{ .Title }}</h1>
+  </header>
+  <div class="px-2 pt-4 pb-12 mx-auto max-w-5xl md:px-6 dark:text-white">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

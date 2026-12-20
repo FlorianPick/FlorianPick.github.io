@@ -5,3 +5,35 @@ button, .h5p-joubelui-button, .h5p-question-buttons button,
 .h5p-interactive-book-navigation button, .h5p-answer {
   min-height: 44px; min-width: 44px;
 }
+
+/* Knöpfe unter Fragen („Überprüfen“, „Wiederholen“) immer mit Beschriftung, auch auf dem Handy */
+.h5p-question-buttons .h5p-theme-label {
+  display: inline !important; font-family: Inter, sans-serif;
+  position: static !important; width: auto !important; height: auto !important;
+  clip: auto !important; clip-path: none !important; overflow: visible !important; white-space: nowrap;
+}
+.h5p-question-buttons { min-width: max-content !important; flex-shrink: 0 !important; }
+.h5p-question-buttons .h5p-theme-button {
+  width: max-content !important; min-width: max-content !important; max-width: none !important;
+  flex-shrink: 0 !important; padding: 0 1rem !important; gap: 0.4rem;
+}
+
+/* Pluszeichen: 44 px reichen zum Antippen und verdecken weniger vom Bild */
+.h5p-image-hotspots .h5p-image-hotspot {
+  width: 44px !important; height: 44px !important;
+}
+
+/* Überschrift im aufgeklappten Pluszeichen: lesbar, nicht abgeschnitten */
+.h5p-image-hotspot-popup-header {
+  font-size: 1.3rem !important; line-height: 1.25; overflow-wrap: anywhere; padding-right: 2.5rem;
+}
+
+/* Keine Punkte: Rückmeldung ja, Punktebalken nein (Entwurf: kein Bestehen, kein Punktabzug) */
+.h5p-joubelui-score-bar, .h5p-question-scorebar-container { display: none !important; }
+
+/* Schmale Ansicht (großer Zoom): weniger Rand in den Karten, damit Text und Bilder Platz haben */
+@media (max-width: 360px) {
+  .h5p-column-box-container { margin-left: 0 !important; margin-right: 0 !important; padding-left: 4px !important; padding-right: 4px !important; }
+  .h5p-column-content.h5p-advanced-text { padding-left: 8px !important; padding-right: 8px !important; }
+  .h5p-interactive-book-content { margin-left: 4px !important; margin-right: 4px !important; }
+}
