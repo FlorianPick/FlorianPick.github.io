@@ -13,3 +13,11 @@ newsletter_signup = false           # kein Newsletter-Formular
 [social_media.github]
   enabled = true
   url = "https://github.com/FlorianPick"
+
+# Vom Theme vorbelegte Demo-Konten (nusserstudios) abschalten
+[social_media.facebook]
+  enabled = false
+[social_media.instagram]
+  enabled = false
+[social_media.twitter]
+  enabled = false

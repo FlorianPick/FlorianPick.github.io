@@ -24,7 +24,8 @@ npm run build:css       # CSS für die Produktion bauen
 npm run watch:css       # CSS bei Änderungen neu bauen (macht tools/run.sh automatisch)
 ```
 
-Farben (Teal als Akzent, Zink als Grau) und eigene CSS-Regeln stehen in `assets/css/main.css`.
+Die Seite nutzt das Standard-Design von TailBliss unverändert; `assets/css/main.css` bindet nur das CSS des Themes ein.
+Im Entwicklungsmodus heißt die Datei immer `static/css/main.dev.css`, damit der Hugo-Server nie auf eine gelöschte Datei verweist.
 
 ## Lokal entwickeln (Devcontainer)
 
@@ -51,8 +52,7 @@ damit sich Linux- und macOS-Pakete nicht in die Quere kommen.
 | Blog (Übersicht)       | `content/posts/_index.md`                  |
 | Blogbeiträge           | `content/posts/titel.md` (URL = Dateiname) |
 | Titelbilder            | `assets/images/posts/` (PNG/JPG, kein SVG) |
-| Startseite             | `layouts/index.html`                       |
-| Theme-Anpassungen      | `layouts/` (überschreibt `themes/tailbliss/layouts/`) |
+| Startseite, Layouts    | aus dem Theme (`themes/tailbliss/layouts/`), keine eigenen Templates |
 | Seitentitel, Autor     | `config/_default/languages.de.toml`        |
 | Menü                   | `config/_default/menus.de.toml`            |
 | Theme-Optionen         | `config/_default/params.toml`              |
@@ -68,8 +68,7 @@ Das Theme verkleinert die Bilder mit Hugo, deshalb PNG oder JPG statt SVG.
 
 Hugo ist auf **0.172.3 (extended)** festgelegt (TailBliss braucht mindestens 0.163).
 Bei einem Update die Hugo-Version in `.devcontainer/devcontainer.json` und
-`.github/workflows/pages-deploy.yml` mit anpassen. `layouts/partials/head.html` ist eine
-angepasste Kopie aus dem Theme und sollte bei Theme-Updates abgeglichen werden.
+`.github/workflows/pages-deploy.yml` mit anpassen.
 
 ## Veröffentlichen
 

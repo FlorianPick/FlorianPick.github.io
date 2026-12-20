@@ -1,45 +1,9 @@
 /*
- * Einstieg für das Seiten-CSS: lädt das Tailwind-CSS des Themes TailBliss
- * und passt die Farben an das bisherige Design an (Zink + Teal wie bei Spotlight).
- * Wird von Vite nach static/css/main.*.css gebaut: npm run build:css
+ * Einstieg für das Seiten-CSS: lädt das Tailwind-CSS des Themes TailBliss unverändert
+ * (Standard-Design des Themes). Wird von Vite nach static/css/main.*.css gebaut: npm run build:css
  */
 @import "../../themes/tailbliss/assets/css/main.css";
 
-/* Klassen auch aus eigenen Templates und Inhalten erzeugen */
-@source "../../layouts";
+/* Klassen auch aus Inhalten und Theme-Templates erzeugen */
 @source "../../content";
 @source "../../themes/tailbliss/layouts";
-
-@theme {
-  /* Akzentfarbe: Teal statt Indigo */
-  --color-primary: var(--color-teal-500);
-  --color-primary-50: var(--color-teal-50);
-  --color-primary-100: var(--color-teal-100);
-  --color-primary-200: var(--color-teal-200);
-  --color-primary-300: var(--color-teal-300);
-  --color-primary-400: var(--color-teal-400);
-  --color-primary-500: var(--color-teal-500);
-  --color-primary-600: var(--color-teal-600);
-  --color-primary-700: var(--color-teal-700);
-  --color-primary-800: var(--color-teal-800);
-  --color-primary-900: var(--color-teal-900);
-  --color-primary-950: var(--color-teal-950);
-
-  /* Grautöne: Zink (leicht kühl) statt Gray */
-  --color-gray-50: var(--color-zinc-50);
-  --color-gray-100: var(--color-zinc-100);
-  --color-gray-200: var(--color-zinc-200);
-  --color-gray-300: var(--color-zinc-300);
-  --color-gray-400: var(--color-zinc-400);
-  --color-gray-500: var(--color-zinc-500);
-  --color-gray-600: var(--color-zinc-600);
-  --color-gray-700: var(--color-zinc-700);
-  --color-gray-800: var(--color-zinc-800);
-  --color-gray-900: var(--color-zinc-900);
-  --color-gray-950: var(--color-zinc-950);
-}
-
-/* Bilder in Blogartikeln: abgerundet wie die Kacheln */
-.prose img {
-  border-radius: 0.75rem;
-}

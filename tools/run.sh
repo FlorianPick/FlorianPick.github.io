@@ -39,4 +39,7 @@ css_pid=$!
 trap 'kill "$css_pid" 2>/dev/null' EXIT
 
 set -x
-hugo server --bind "$host" --baseURL "http://localhost:1313/" ${args[@]+"${args[@]}"}
+# --disableFastRender wie im Theme (package.json "dev"): Das CSS bekommt bei jedem Build einen
+# neuen Dateinamen; nur mit komplettem Neu-Rendern zeigen alle Seiten auf die aktuelle Datei.
+hugo server --bind "$host" --baseURL "http://localhost:1313/" \
+  --disableFastRender --noHTTPCache ${args[@]+"${args[@]}"}

@@ -14,10 +14,11 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       input: { main: resolve(import.meta.dirname, 'assets/css/main.css') },
       output: {
-        // Entwicklung: Zeitstempel gegen Browser-Cache; Produktion: Inhalts-Hash
-        assetFileNames: mode === 'development'
-          ? `[name].${Date.now().toString(36)}.[ext]`
-          : '[name].[hash].[ext]',
+        // Entwicklung: fester Name main.dev.css. Ein wechselnder Name (Zeitstempel) lässt
+        // die vom Hugo-Server schon gerenderten Seiten auf eine gelöschte Datei zeigen,
+        // dann fehlt das ganze Design. Gegen den Browser-Cache: hugo server --noHTTPCache.
+        // Produktion: Inhalts-Hash.
+        assetFileNames: mode === 'development' ? '[name].dev.[ext]' : '[name].[hash].[ext]',
       },
     },
   },
