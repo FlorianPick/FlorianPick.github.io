@@ -47,10 +47,10 @@ button, .h5p-joubelui-button, .h5p-question-buttons button,
 .h5p-column-content.h5p-advanced-text { padding: 6px 12px !important; }
 .h5p-advanced-text h2 {
   font-family: Inter, sans-serif; font-size: 1.75rem; line-height: 1.2; font-weight: 800;
-  color: #1e293b; margin: 0.4rem 0 0.2rem;
+  color: #f9fafb; margin: 0.4rem 0 0.2rem;
 }
 .h5p-advanced-text .marke {
-  display: inline-block; background: #fef3c7; color: #92400e; font-weight: 700; font-size: 0.85rem;
+  display: inline-block; background: #134e4a; color: #5eead4; font-weight: 700; font-size: 0.85rem;
   padding: 0.2rem 0.75rem; border-radius: 999px; margin: 0.75rem 0 0;
 }
 
@@ -67,7 +67,7 @@ button, .h5p-joubelui-button, .h5p-question-buttons button,
   border-radius: 12px !important;
 }
 .h5p-theme-nav-button.h5p-theme-next:not([disabled]) { background: #4f46e5 !important; color: #fff !important; }
-.h5p-theme-nav-button.h5p-theme-previous:not([disabled]) { background: #e2e8f0 !important; color: #1e293b !important; }
+.h5p-theme-nav-button.h5p-theme-previous:not([disabled]) { background: #1e2939 !important; color: #f3f4f6 !important; }
 /* Abstände: Blöcke enger, Absätze ohne Leerraum am Blockrand, Vorleseknopf ohne weißen Streifen */
 .h5p-column-content { margin-top: 0 !important; margin-bottom: 10px !important; }
 .h5p-advanced-text > :first-child { margin-top: 0 !important; }
@@ -85,3 +85,43 @@ button, .h5p-joubelui-button, .h5p-question-buttons button,
 @media (max-width: 260px) {
   .h5p-interactive-book-status-fullscreen { display: none !important; }
 }
+
+/* ---- Dunkles Design wie florian-pick.de im Dark Mode (Tailwind gray-950/900/800, Indigo, Teal) ----
+   Florian, 2026-12-20: Die Kursmaterialien sind immer dunkel. */
+:root, .h5p-content, .h5p-theme {
+  color-scheme: dark;
+  --h5p-theme-background: #030712 !important;
+  --h5p-theme-ui-base: #101828 !important;
+  --h5p-theme-alternative-base: #1e2939 !important;
+  --h5p-theme-alternative-light: #172033 !important;
+  --h5p-theme-alternative-dark: #364153 !important;
+  --h5p-theme-alternative-darker: #4a5565 !important;
+  --h5p-theme-text-primary: #f3f4f6 !important;
+  --h5p-theme-text-secondary: #d1d5dc !important;
+  --h5p-theme-text-third: #99a1af !important;
+  --h5p-theme-stroke-1: #364153 !important;
+  --h5p-theme-stroke-2: #1e2939 !important;
+  --h5p-theme-stroke-3: #364153 !important;
+  --h5p-theme-main-cta-base: #4f46e5 !important;
+  --h5p-theme-main-cta-light: #6366f1 !important;
+  --h5p-theme-main-cta-dark: #4338ca !important;
+  --h5p-theme-contrast-cta: #1e1b4b !important;
+  --h5p-theme-contrast-cta-light: #312c85 !important;
+  --h5p-theme-contrast-cta-white: #a5b4fc !important;
+  --h5p-theme-secondary-cta-base: #e5e7eb !important;
+  --h5p-theme-secondary-cta-light: #f3f4f6 !important;
+  --h5p-theme-secondary-cta-dark: #d1d5dc !important;
+  --h5p-theme-secondary-contrast-cta: #101828 !important;
+  --h5p-theme-secondary-contrast-cta-hover: #030712 !important;
+  --h5p-theme-feedback-correct-main: #4ade80 !important;
+  --h5p-theme-feedback-correct-secondary: #052e16 !important;
+  --h5p-theme-feedback-correct-third: #14532d !important;
+  --h5p-theme-feedback-incorrect-main: #f87171 !important;
+  --h5p-theme-feedback-incorrect-secondary: #450a0a !important;
+  --h5p-theme-feedback-incorrect-third: #7f1d1d !important;
+  --h5p-theme-focus: #818cf8 !important;
+}
+html, body, .h5p-content { background: #030712 !important; color: #f3f4f6; }
+.h5p-advanced-text, .h5p-advanced-text p, .h5p-question-content, .h5p-question-introduction { color: #e5e7eb; }
+.h5p-advanced-text strong { color: #fff; }
+
