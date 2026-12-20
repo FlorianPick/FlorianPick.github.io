@@ -1,17 +1,31 @@
 # florian-pick.de
 
 Persönliche Homepage, gebaut mit [Hugo](https://gohugo.io/) und dem Theme
-[Blowfish](https://blowfish.page/), gehostet auf GitHub Pages.
+[TailBliss](https://github.com/nusserstudios/tailbliss) (Tailwind CSS 4, Vite, Alpine.js), gehostet auf GitHub Pages.
 
 ## Repository klonen
 
-Das Theme liegt als Git-Submodul in `themes/blowfish`. Deshalb mit Submodulen klonen:
+Das Theme liegt als Git-Submodul in `themes/tailbliss`. Deshalb mit Submodulen klonen:
 
 ```sh
 git clone --recurse-submodules https://github.com/FlorianPick/FlorianPick.github.io.git
 ```
 
-(Im Devcontainer passiert `git submodule update --init` automatisch.)
+(Im Devcontainer passieren `git submodule update --init` und `npm ci` automatisch.)
+
+## CSS-Build
+
+TailBliss nutzt Tailwind CSS 4. Das CSS wird mit Vite aus `assets/css/main.css` nach
+`static/css/main.<hash>.css` gebaut (nicht eingecheckt); das Theme bindet die Datei automatisch ein.
+
+```sh
+npm ci                  # einmalig: Vite, Tailwind & Co. installieren
+npm run build:css       # CSS für die Produktion bauen
+npm run watch:css       # CSS bei Änderungen neu bauen (macht tools/run.sh automatisch)
+```
+
+Die Seite nutzt das Standard-Design von TailBliss unverändert; `assets/css/main.css` bindet nur das CSS des Themes ein.
+Im Entwicklungsmodus heißt die Datei immer `static/css/main.dev.css`, damit der Hugo-Server nie auf eine gelöschte Datei verweist.
 
 ## Lokal entwickeln (Devcontainer)
 
@@ -19,16 +33,26 @@ Voraussetzungen auf dem Mac: VS Code mit der Erweiterung **Dev Containers**
 (`ms-vscode-remote.remote-containers`) und eine laufende Docker-Engine (hier: `colima start`).
 
 1. Ordner in VS Code öffnen und **Reopen in Container** wählen.
-2. Im Container `Cmd+Shift+B` drücken (Task „Run Hugo Server“)
-   oder im Terminal `bash tools/run.sh` ausführen (`-D` zeigt auch Entwürfe).
+2. Nach dem Start des Containers startet der Hugo-Server automatisch im Hintergrund
+   (`postStartCommand` → `tools/start-server.sh`, Log: `tail -f /tmp/hugo-server.log`).
+   Er baut zuerst das CSS und hält es bei Änderungen aktuell.
 3. Die Seite läuft unter <http://localhost:1313> und lädt bei Änderungen automatisch neu.
+
+Von Hand (z. B. mit Entwürfen): Server beenden mit `pkill -f "hugo server"`, dann
+`bash tools/run.sh -D` oder `Cmd+Shift+B` (Task „Run Hugo Server“).
+
+`node_modules` liegt im Container in einem eigenen Docker-Volume (`florian-pick-node-modules`),
+damit sich Linux- und macOS-Pakete nicht in die Quere kommen.
 
 ## Inhalte
 
 | Was                    | Wo                                         |
 | ---------------------- | ------------------------------------------ |
-| Über mich              | `content/ueber-mich.md`                    |
+| About me               | `content/about-me.md`                      |
+| Blog (Übersicht)       | `content/posts/_index.md`                  |
 | Blogbeiträge           | `content/posts/titel.md` (URL = Dateiname) |
+| Titelbilder            | `assets/images/posts/` (PNG/JPG, kein SVG) |
+| Startseite, Layouts    | aus dem Theme (`themes/tailbliss/layouts/`), keine eigenen Templates |
 | Seitentitel, Autor     | `config/_default/languages.de.toml`        |
 | Menü                   | `config/_default/menus.de.toml`            |
 | Theme-Optionen         | `config/_default/params.toml`              |
@@ -36,15 +60,17 @@ Voraussetzungen auf dem Mac: VS Code mit der Erweiterung **Dev Containers**
 | Profilbild             | `assets/img/avatar.png`                    |
 
 Neuer Beitrag: `hugo new content posts/mein-titel.md` (wird als Entwurf angelegt,
-zum Veröffentlichen `draft: false` setzen).
+zum Veröffentlichen `draft: false` setzen). Für die Kachel in der Übersicht im Front Matter
+`summary` (Kurztext) und `featured_image: images/posts/bild.png` (Pfad in `assets/`) angeben.
+Das Theme verkleinert die Bilder mit Hugo, deshalb PNG oder JPG statt SVG.
 
 ## Versionen
 
-Hugo ist auf **0.172.3 (extended)** festgelegt, passend zu Blowfish v3.13.0
-(siehe `themes/blowfish/config.toml`). Bei einem Theme-Update die Hugo-Version in
-`.devcontainer/devcontainer.json` und `.github/workflows/pages-deploy.yml` mit anpassen.
+Hugo ist auf **0.172.3 (extended)** festgelegt (TailBliss braucht mindestens 0.163).
+Bei einem Update die Hugo-Version in `.devcontainer/devcontainer.json` und
+`.github/workflows/pages-deploy.yml` mit anpassen.
 
 ## Veröffentlichen
 
 Jeder Push auf `main` startet den Workflow `.github/workflows/pages-deploy.yml`,
-der die Seite mit Hugo baut und auf GitHub Pages veröffentlicht.
+der erst das CSS (Node/Vite) und dann die Seite mit Hugo baut und auf GitHub Pages veröffentlicht.

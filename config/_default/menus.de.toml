@@ -1,6 +1,6 @@
 # Hauptmenü oben auf der Seite
 [[main]]
-  name = "Beiträge"
+  name = "Blog"
   pageRef = "posts"
   weight = 10
 
@@ -15,12 +15,22 @@
   weight = 30
 
 [[main]]
-  name = "Über mich"
-  pageRef = "ueber-mich"
+  name = "About me"
+  pageRef = "about-me"
   weight = 40
 
-[[main]]
-  identifier = "github"
-  pre = "github"
-  url = "https://github.com/FlorianPick"
-  weight = 100
+# Links im Footer
+[[footer]]
+  name = "Blog"
+  pageRef = "posts"
+  weight = 10
+
+[[footer]]
+  name = "About me"
+  pageRef = "about-me"
+  weight = 20
+
+[[footer]]
+  name = "RSS"
+  url = "/feed.xml"
+  weight = 30

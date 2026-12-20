@@ -1,45 +1,58 @@
-# Blowfish-Einstellungen › https://blowfish.page/docs/configuration/
-colorScheme = "florian"         # eigenes Schema: assets/css/schemes/florian.css
-defaultAppearance = "dark"      # wie bisher theme_mode: dark
-autoSwitchAppearance = false
-enableSearch = true
-enableCodeCopy = true
+# TailBliss-Einstellungen › https://github.com/nusserstudios/tailbliss#%EF%B8%8F-configuration
+# Sprachabhängige Werte (Beschreibung, Autor) stehen in languages.de.toml.
 
-[header]
-  layout = "floating"            # schwebende Menüleiste wie bei Spotlight
+og_image = "/images/og-image.png"   # Vorschaubild für Seiten ohne featured_image
+disable_theme_toggle = false        # Umschalter hell/dunkel in der Menüleiste
+newsletter_signup = false           # kein Newsletter-Formular
 
-[footer]
-  showMenu = true
-  showCopyright = true
-  showThemeAttribution = true
-  showAppearanceSwitcher = true
-  showScrollToTop = true
+# Startseite: Standard-Template des Themes (themes/tailbliss/layouts/index.html),
+# gefüllt mit eigenen Inhalten statt der Demo-Texte des Themes.
+# Hero-Bild: assets/images/pages/tailbliss-rocket-indigo.png (Name ist im Template fest
+# vorgegeben; hier liegt ein Ausschnitt aus dem Willkommensbild statt der Rakete des Themes).
+moto = "IT-Administrator mit Wurzeln in der Hotellerie"
 
-[homepage]
-  layout = "profile"
-  showRecent = true
-  showRecentItems = 5
-  showMoreLink = true
-  showMoreLinkDest = "/posts/"
+[p1]
+  heading = "Über mich"
+  image = "img/avatar.png"
+  [[p1.content]]
+    text = "IT-Administrator und Projektleiter mit über zehn Jahren Erfahrung in der Hotel-IT. Mein Weg führte von der Hotellerie über die Hotelsoftware zur Systemadministration."
+  [[p1.content]]
+    text = "Nach der Umschulung zum Fachinformatiker für Daten- und Prozessanalyse starte ich ab Januar 2027 als Techniker für Glasfaser-, Netzwerk- und Datacenter-Infrastruktur bei der IBS CommNet. Den ganzen Werdegang gibt es unter „About me“."
 
-[article]
-  showDate = true
-  showDateUpdated = true
-  showAuthor = true
-  showReadingTime = true
-  showWordCount = false
-  showTableOfContents = true     # wie bisher toc: true
-  showTaxonomies = true
-  showPagination = true
-  showHeadingAnchors = true
-  # Teilen-Buttons wie bisher bei Chirpy
-  sharingLinks = ["twitter", "facebook", "telegram"]
+[p2]
+  heading = "Worum es hier geht"
+  image = "images/pages/home-themen.png"
+  [[p2.content]]
+    text = "Beiträge zu Themen, die mich beschäftigen: Systemadministration, Hotel-IT, Automatisierung mit Ansible und Datenanalyse."
+  [[p2.content]]
+    text = "Und gelegentlich eine völlig verrückte Theorie. Alles in dieser Kategorie ist Satire. Bitte nichts davon glauben!"
 
-[list]
-  groupByYear = true             # Beitragsliste nach Jahr = bisheriges Archiv
+[p3]
+  heading = "Kontakt"
+  logos = []                        # keine Logo-Kacheln (im Theme: Investoren-Logos)
+  [[p3.content]]
+    text = "Fragen, Anmerkungen oder einfach Hallo sagen: Am besten per E-Mail."
+  [[p3.links]]
+    text = "secure@florian-pick.de"
+    url = "mailto:secure@florian-pick.de"
+  [[p3.links]]
+    text = "GitHub"
+    url = "https://github.com/FlorianPick"
 
-[taxonomy]
-  showTermCount = true
+[p4]
+  heading = "Neueste Beiträge"
+  [[p4.content]]
+    text = "Die drei neuesten Artikel. Alle weiteren gibt es im Blog."
 
-[term]
-  showTableOfContents = false
+# Symbole im Footer
+[social_media.github]
+  enabled = true
+  url = "https://github.com/FlorianPick"
+
+# Vom Theme vorbelegte Demo-Konten (nusserstudios) abschalten
+[social_media.facebook]
+  enabled = false
+[social_media.instagram]
+  enabled = false
+[social_media.twitter]
+  enabled = false

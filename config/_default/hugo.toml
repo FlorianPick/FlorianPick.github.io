@@ -1,6 +1,6 @@
 # Hugo-Grundeinstellungen. Theme-Optionen stehen in params.toml.
 baseURL = "https://florian-pick.de/"
-theme = "blowfish"
+# Theme TailBliss: eingebunden über [module] unten (themes/tailbliss)
 defaultContentLanguage = "de"
 timeZone = "Europe/Berlin"
 
@@ -9,7 +9,7 @@ enableRobotsTXT = true
 enableGitInfo = true
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 9   # 3 Spalten × 3 Reihen in der Blog-Übersicht
 
 [taxonomies]
   tag = "tags"
@@ -25,9 +25,24 @@ enableGitInfo = true
   baseName = "feed"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS"]
 
 [sitemap]
   changefreq = "weekly"
   filename = "sitemap.xml"
   priority = 0.5
+
+# Vom Theme nur Templates, Assets und Archetypes übernehmen.
+# Nicht: content/ (Beispielseiten) und static/ (vorgebautes CSS, TailBliss-Logos, Favicons).
+[module]
+  [[module.imports]]
+    path = "tailbliss"
+    [[module.imports.mounts]]
+      source = "layouts"
+      target = "layouts"
+    [[module.imports.mounts]]
+      source = "assets"
+      target = "assets"
+    [[module.imports.mounts]]
+      source = "archetypes"
+      target = "archetypes"

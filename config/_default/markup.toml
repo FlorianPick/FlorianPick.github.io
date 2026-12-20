@@ -1,5 +1,5 @@
 # -- Markup --
-# These settings are required for the theme to function.
+# Goldmark-Einstellungen (ursprünglich für Blowfish, bleiben für HTML in Markdown und Attribute nützlich).
 
 [goldmark]
   [goldmark.parser]
