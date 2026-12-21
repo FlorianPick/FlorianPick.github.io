@@ -1,13 +1,19 @@
-# Hugo
-/public/
-/resources/_gen/
-.hugo_build.lock
+# Bundler cache
+.bundle
+vendor
+Gemfile.lock
 
-# NPM dependencies (package-lock.json wird eingecheckt, für npm ci im Workflow)
+# Jekyll cache
+.jekyll-cache
+.jekyll-metadata
+_site
+
+# RubyGems
+*.gem
+
+# NPM dependencies
 node_modules
-
-# von Vite gebautes CSS (npm run build:css)
-/static/css/
+package-lock.json
 
 # IDE configurations
 .idea
@@ -16,10 +22,11 @@ node_modules
 !.vscode/extensions.json
 !.vscode/tasks.json
 
+# Misc
+_sass/vendors
+assets/js/dist
+
 # Hidden system files
 *~
 .DS_Store
 Thumbs.db
-
-# Ausgabe von designlang (Skill extract-design)
-design-extract-output/
