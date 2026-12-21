@@ -1,9 +1,0 @@
-/*
- * Einstieg für das Seiten-CSS: lädt das Tailwind-CSS des Themes TailBliss unverändert
- * (Standard-Design des Themes). Wird von Vite nach static/css/main.*.css gebaut: npm run build:css
- */
-@import "../../themes/tailbliss/assets/css/main.css";
-
-/* Klassen auch aus Inhalten und Theme-Templates erzeugen */
-@source "../../content";
-@source "../../themes/tailbliss/layouts";

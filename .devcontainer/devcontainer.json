@@ -1,28 +1,11 @@
 {
-  "name": "Homepage (Hugo)",
-  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
-  "features": {
-    // Hugo-Version wie im Workflow (.github/workflows/pages-deploy.yml); TailBliss braucht mind. 0.163
-    "ghcr.io/devcontainers/features/hugo:1": {
-      "version": "0.172.3",
-      "extended": true
-    },
-    // Node für den CSS-Build (Vite + Tailwind CSS 4)
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "lts"
-    }
-  },
-  // node_modules im Container in einem eigenen Volume: Linux-Pakete getrennt von denen auf dem Mac
-  "mounts": [
-    "source=florian-pick-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
-  ],
+  "name": "Homepage (Jekyll)",
+  "image": "mcr.microsoft.com/devcontainers/jekyll:2-bookworm",
   "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
-  // Nach jedem Start des Containers den Hugo-Server im Hintergrund starten (Log: /tmp/hugo-server.log)
-  "postStartCommand": "bash tools/start-server.sh",
-  "forwardPorts": [1313],
+  "forwardPorts": [4000],
   "portsAttributes": {
-    "1313": { "label": "Hugo", "onAutoForward": "openBrowser" }
+    "4000": { "label": "Jekyll", "onAutoForward": "openBrowser" }
   },
   "customizations": {
     "vscode": {
@@ -32,7 +15,7 @@
         "EditorConfig.EditorConfig",
         "esbenp.prettier-vscode",
         "redhat.vscode-yaml",
-        "tamasfe.even-better-toml",
+        "killalau.vscode-liquid-snippets",
         "mhutchie.git-graph"
       ]
     }
